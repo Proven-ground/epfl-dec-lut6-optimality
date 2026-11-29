@@ -177,6 +177,37 @@ After extracting the supplement:
 python verify_release.py --cake-lpr /absolute/path/to/cake_lpr
 ```
 
+## Wider family: K = 7 to 10, and the combinatorial Lean proof
+
+`wide_family/` holds the evidence for the wider (K+2)-input family and the Lean source snapshot of the
+combinatorial proof. `wide_family/manifest.json` binds every file by SHA-256.
+
+| K | inputs | single-output LUT-K minimum | evidence |
+| --- | --- | --- | --- |
+| 7 | 9 | 514, attained at depth two | `lut-7.zip`: witness, geometric check, LRAT refutation |
+| 8 | 10 | 1,026, attained at depth two | `lut-8.zip`: witness and all 33 LRAT refutations |
+| 9 | 11 | 2,049 or 2,050 | `lut-9.zip`: 2,050-LUT circuit checked on all 2,048 inputs; `facet-constraints.zip` |
+| K >= 10 | K + 2 | 2^(K+2) + 1, attained at depth two | `lut-10.zip`: 4,097-LUT witness checked on all 4,096 inputs |
+
+`lean-sources.zip` (Lean source revision `3e02a19d55ac`, SHA-256
+`3e02a19d55ac2af5b468b8f8b8008b5827e261e15b331abdb068da94f0314e55`) proves the lower bound directly on faces of the
+Boolean cube, with no SAT certificate:
+```lean
+theorem DecoderOptimality.lowerBoundByDimension (net : Network n K) (hK : 1 ≤ K) (hnK : K < n)
+    (hd : 3 ≤ n - K + 1) (hdim : K ≤ 2 * (n - K + 1)) (hdec : net.computesDecoder) : 2 ^ n + 2 ≤ net.nodes.size
+theorem DecoderOptimality.lowerBoundCombinatorial (net : Network 8 6) (hdec : net.computesDecoder) : 258 ≤ net.nodes.size
+```
+`#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+From `wide_family/`:
+```sh
+python -B verify.py                                       # archives and the four circuits
+python -B verify.py --proofs                              # replay the LUT-7 and LUT-8 proof obligations
+python -B verify.py --proofs --cake-lpr /absolute/path/to/cake_lpr
+```
+The full replay with cake_lpr takes about one minute. For the Lean proof, extract `lean-sources.zip` and run
+`lake build DecoderOptimality.Combinatorial` with its pinned toolchain and Mathlib.
+
 ## Tests that every check fails on a broken input
 Every script that issues a verdict has tests that break its input on purpose and require the verdict to fail:
 swapped outputs, a buffer, a seventh LUT input, a third level, a missing output, a changed shared table, a cyclic

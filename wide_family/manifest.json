@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "files": {
+    "README.md": "c71928cb9cdc3e2c5b040569f53613cce7861a3a7ee1ec060c30c5ac8f8cc7e9",
+    "facet-constraints.zip": "dad1f0a868a79e857a90640461d2a65c15fdadd141f3664a3526c937ac73c832",
+    "lean-sources.zip": "3e02a19d55ac2af5b468b8f8b8008b5827e261e15b331abdb068da94f0314e55",
+    "lut-10.zip": "22efa30893e853ec456de6426aa69c4b3703d296f7a22a257ef8f9d8e1f4b55f",
+    "lut-7.zip": "7b232f53bf588d3e390f05297dffca09788d8639767286d3839d23f127fd5e60",
+    "lut-8.zip": "d522f46998d6c8556b193ebb3ef7c61c99efadd10672eacff25c720896d04817",
+    "lut-9.zip": "c359d5fe50a6e1fb32b8620dc8329ecbd6899dacfb72a3b4b2b267f65aea4bdd",
+    "verify.py": "0acc58e4dd707b821a39507356e2316bf489f7174bfbbb73ea68d9724fe241fa"
+  }
+}
